@@ -884,6 +884,8 @@
     .partners-intro a { display: inline-block; margin-top: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--champagne); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--champagne); }
     @media(max-width: 700px) { .partners-intro { grid-template-columns: 1fr; gap: 28px; padding: 64px 7%; } }
   </style>
+  <link rel="stylesheet" href="/assets/legal.css?v=20261130">
+  <script src="/assets/cookie-settings.js?v=20261130"></script>
 </head>
 <body>
 
@@ -1497,6 +1499,7 @@
       <div class="footer-bottom-text" style="text-align:center;">Warmly, from your home in Lagos.</div>
       <div class="footer-bottom-text">Medallion is not a room. It is a quiet kind of luxury.</div>
     </div>
+    <nav class="legal-footer-links" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/booking-policy">Booking &amp; Refund Policy</a><a href="/cookies">Cookie Policy</a><a href="/partner-terms">Partner Programme Terms</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav>
   </footer>
 
   <!-- PAGE TRANSITION CURTAIN -->
@@ -2109,7 +2112,7 @@
         }
       }
 
-      /* Booking form submission is handled by assets/checkout.js (shared
+      /* Booking form submission is handled by assets/checkout.js?v=20261130-legal (shared
          across every page with a booking form) — it POSTs to /api/bookings
          and opens the real Paystack popup. No listener needed here. */
 
@@ -2309,9 +2312,9 @@
     })();
   </script>
 
-  <script src="assets/checkout.js?v=20261026-inpage-only"></script>
-  <script src="assets/booking-live.js?v=20261026-booking-fix"></script>
-  <script src="assets/vesper.js"></script>
-  <script src="assets/currency.js"></script>
+  <script src="assets/checkout.js?v=20261130-legal"></script>
+  <script src="assets/booking-live.js?v=20261130-legal"></script>
+  <script src="assets/vesper.js?v=20261130-legal"></script>
+  <script src="assets/currency.js?v=20261130-legal"></script>
 </body>
 </html>

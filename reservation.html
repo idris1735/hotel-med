@@ -369,6 +369,8 @@
       .res-field textarea { font-size: 16px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/legal.css?v=20261130">
+  <script src="/assets/cookie-settings.js?v=20261130"></script>
 </head>
 <body>
 
@@ -640,6 +642,7 @@
       <div class="footer-bottom-text">Warmly, from your home in Lagos.</div>
       <div class="footer-bottom-text">Medallion is not a room. It is a quiet kind of luxury.</div>
     </div>
+    <nav class="legal-footer-links" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/booking-policy">Booking &amp; Refund Policy</a><a href="/cookies">Cookie Policy</a><a href="/partner-terms">Partner Programme Terms</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav>
   </footer>
 
   <script>
@@ -814,7 +817,7 @@
       });
 
       /* ---------------- RESERVATION FORM ---------------- */
-      // Actual submission is handled by assets/checkout.js — it POSTs to
+      // Actual submission is handled by assets/checkout.js?v=20261130-legal — it POSTs to
       // /api/bookings/create and opens the real Paystack popup. This just
       // resyncs the room-card selection UI after a successful reset (a
       // programmatic .reset() doesn't fire the select's 'change' event, so
@@ -839,9 +842,9 @@
     })();
   </script>
 
-  <script src="assets/checkout.js?v=20261026-inpage-only"></script>
-  <script src="assets/booking-live.js?v=20261026-booking-fix"></script>
-  <script src="assets/vesper.js"></script>
-  <script src="assets/currency.js"></script>
+  <script src="assets/checkout.js?v=20261130-legal"></script>
+  <script src="assets/booking-live.js?v=20261130-legal"></script>
+  <script src="assets/vesper.js?v=20261130-legal"></script>
+  <script src="assets/currency.js?v=20261130-legal"></script>
 </body>
 </html>

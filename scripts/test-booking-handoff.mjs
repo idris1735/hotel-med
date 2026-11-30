@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-function fixture(href = 'https://hotelmedallion.com/', stored = new Map()) {
+function fixture(href = 'https://hotelmedallion.com/', stored = new Map(), consent = false) {
   const ids = new Map(), hooks = new Map(), destinations = [];
   const control = (id, value) => ({ id, value, disabled: false, closest: () => null });
   const form = (id, values) => {
@@ -22,7 +22,7 @@ function fixture(href = 'https://hotelmedallion.com/', stored = new Map()) {
   const document={getElementById:id=>ids.get(id),createElement:()=>generic(),
     head:{appendChild:el=>ids.set(el.id,el)},body:{appendChild:el=>ids.set(el.id,el)},
     querySelector:()=>null,querySelectorAll:()=>[roomLink],addEventListener:(name,fn)=>hooks.set(name,fn)};
-  const window={location:{href,assign:()=>{throw new Error('Website booking must not navigate to another form');}},sessionStorage:{getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)}};
+  const window={location:{href,assign:()=>{throw new Error('Website booking must not navigate to another form');}},MedallionCookies:{allows:purpose=>purpose==='referrals'&&consent},sessionStorage:{getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)}};
   vm.runInNewContext(fs.readFileSync(new URL('../assets/checkout.js',import.meta.url),'utf8'),
     {document,window,URL,Date,Set,JSON});
   hooks.get('DOMContentLoaded')();
@@ -62,8 +62,8 @@ test('Affiliate code survives the website room/date handoff',()=>{
   assert.equal(new URL(destinations[0]).searchParams.get('ref'),'EMEKA');
 });
 test('Referral survives a same-session move to a room page',()=>{
-  const stored=new Map(); fixture('https://hotelmedallion.com/?ref=EMEKA',stored);
-  const {quick,destinations}=fixture('https://hotelmedallion.com/room-comfort.html',stored);
+  const stored=new Map(); fixture('https://hotelmedallion.com/?ref=EMEKA',stored,true);
+  const {quick,destinations}=fixture('https://hotelmedallion.com/room-comfort.html',stored,true);
   quick.handlers.get('submit')({preventDefault(){}});
   assert.equal(new URL(destinations[0]).searchParams.get('ref'),'EMEKA');
 });
@@ -80,7 +80,15 @@ test('Chat booking handoff preserves the same referral code',()=>{
 });
 test('Expired same-tab attribution is not forwarded',()=>{
   const stored=new Map([['medallion.referral.v1',JSON.stringify({code:'EMEKA',at:Date.now()-86400001})]]);
-  const {quick,destinations}=fixture('https://hotelmedallion.com/',stored);
+  const {quick,destinations}=fixture('https://hotelmedallion.com/',stored,true);
   quick.handlers.get('submit')({preventDefault(){}});
   assert.equal(new URL(destinations[0]).searchParams.has('ref'),false);
+});
+
+test('Referrals work directly without saving optional browser data',()=>{
+  const stored=new Map();
+  const {quick,destinations}=fixture('https://hotelmedallion.com/?ref=EMEKA',stored);
+  quick.handlers.get('submit')({preventDefault(){}});
+  assert.equal(new URL(destinations[0]).searchParams.get('ref'),'EMEKA');
+  assert.equal(stored.size,0);
 });

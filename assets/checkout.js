@@ -10,8 +10,10 @@
     const code = current && current.trim().toUpperCase();
     try {
       if (code && /^[A-Z0-9_-]{3,24}$/.test(code)) {
-        window.sessionStorage.setItem(REFERRAL_KEY, JSON.stringify({ code, at: Date.now() })); return code;
+        if (window.MedallionCookies?.allows('referrals')) window.sessionStorage.setItem(REFERRAL_KEY, JSON.stringify({ code, at: Date.now() }));
+        return code;
       }
+      if (!window.MedallionCookies?.allows('referrals')) return '';
       const saved = JSON.parse(window.sessionStorage.getItem(REFERRAL_KEY) || 'null');
       if (saved && /^[A-Z0-9_-]{3,24}$/.test(saved.code) && Date.now() - saved.at < 86400000) return saved.code;
     } catch (_) { /* Private browsing may disable storage; direct links still work. */ }
@@ -19,6 +21,7 @@
   }
   // Capture on arrival, before a guest navigates from the home page to a room.
   referralCode();
+  document.addEventListener('medallion-cookie-settings-changed', () => referralCode());
 
   // guestEmail/guestName/specialRequests are user-typed, round-trip through
   // our own DB, and get interpolated into innerHTML below — escape anything
@@ -344,6 +347,22 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Continue a referral explicitly present in the current link without
+    // needing browser storage when a guest visits another hotel page.
+    const current = new URL(window.location.href);
+    const code = current.searchParams.get('ref')?.trim().toUpperCase();
+    if (code && /^[A-Z0-9_-]{3,24}$/.test(code)) {
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute?.('href');
+        if (!href || href.startsWith('#')) return;
+        const target = new URL(link.href, current);
+        if (target.origin !== current.origin ||
+            !/^\/(?:room-[a-z-]+(?:\.html)?|(?:about|contact|partners|reservation)(?:\.html)?)?$/.test(target.pathname) ||
+            target.searchParams.has('ref')) return;
+        target.searchParams.set('ref', code);
+        link.href = target.toString();
+      });
+    }
     initForm('bookingForm');
     initForm('reservationForm');
     initForm('quickBookForm');

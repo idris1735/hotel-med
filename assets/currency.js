@@ -180,7 +180,7 @@
 
     let saved = 'NGN';
     try {
-      saved = localStorage.getItem(STORAGE_KEY) || 'NGN';
+      if (window.MedallionCookies?.allows('display')) saved = localStorage.getItem(STORAGE_KEY) || 'NGN';
     } catch (err) {
       // Private browsing / storage blocked -- default to NGN, no crash.
     }
@@ -190,9 +190,16 @@
     let currentCurrency = saved;
     const selects = [];
 
+    function saveCurrency() {
+      try {
+        if (window.MedallionCookies?.allows('display')) localStorage.setItem(STORAGE_KEY, currentCurrency);
+      } catch { /* Display currency still works on this page. */ }
+    }
+    document.addEventListener('medallion-cookie-settings-changed', saveCurrency);
+
     function setCurrency(value) {
       currentCurrency = value;
-      try { localStorage.setItem(STORAGE_KEY, value); } catch (err) {}
+      saveCurrency();
       selects.forEach((s) => { if (s.value !== value) s.value = value; });
       applyCurrency(currentCurrency, rates);
     }

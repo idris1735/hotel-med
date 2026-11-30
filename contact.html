@@ -324,13 +324,6 @@
     .contact-submit:hover { color: var(--ivory); }
     .contact-submit:hover::before { width: 100%; }
 
-    .toast {
-      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: var(--champagne); color: var(--midnight); font-size: 0.78rem; letter-spacing: 0.04em;
-      padding: 1rem 1.8rem; z-index: 9997; opacity: 0; pointer-events: none;
-      transition: opacity 0.5s, transform 0.5s var(--ease-cinematic);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 1024px) {
       .nav-links { display: none; }
@@ -351,6 +344,8 @@
       .contact-field textarea { font-size: 16px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/legal.css?v=20261130">
+  <script src="/assets/cookie-settings.js?v=20261130"></script>
 </head>
 <body>
 
@@ -371,7 +366,6 @@
   <div class="grain"></div>
 
   <!-- TOAST -->
-  <div class="toast" id="toast">Message received — our team will reply by email or phone shortly.</div>
 
   <!-- NAV -->
   <nav class="nav" id="nav">
@@ -449,7 +443,9 @@
           <textarea id="cf-message" required></textarea>
         </div>
         <div class="contact-field full">
-          <button type="submit" class="contact-submit">Send Message</button>
+          <p class="legal-inline-notice">This opens a draft in your email app. Review it and press Send there. Read our <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+          <button type="submit" class="contact-submit">Open email draft</button>
+          <p class="legal-inline-notice" id="contact-form-status" role="status"></p>
         </div>
       </form>
     </div>
@@ -529,6 +525,7 @@
       <div class="footer-bottom-text" style="text-align:center;">Warmly, from your home in Lagos.</div>
       <div class="footer-bottom-text">Medallion is not a room. It is a quiet kind of luxury.</div>
     </div>
+    <nav class="legal-footer-links" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/booking-policy">Booking &amp; Refund Policy</a><a href="/cookies">Cookie Policy</a><a href="/partner-terms">Partner Programme Terms</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav>
   </footer>
 
   <script>
@@ -685,12 +682,14 @@
 
       /* ---------------- CONTACT FORM ---------------- */
       const contactForm = document.getElementById('contactForm');
-      const toast = document.getElementById('toast');
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 4000);
-        contactForm.reset();
+      contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const value = (field) => document.getElementById('cf-' + field).value.trim();
+        const subject = value('subject');
+        const address = subject === 'Reservation' ? 'reservation@hotelmedallion.com' : 'info@hotelmedallion.com';
+        const message = [value('message'), '', value('name'), value('email'), value('phone')].filter((line, index) => line || index === 1).join('\r\n');
+        document.getElementById('contact-form-status').textContent = 'If your email app did not open, email ' + address + ' directly or call reception.';
+        window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
       });
 
       /* ---------------- GENERIC REVEALS ---------------- */
@@ -708,9 +707,9 @@
       window.addEventListener('load', () => ScrollTrigger.refresh());
     })();
   </script>
-  <script src="assets/checkout.js?v=20261026-inpage-only"></script>
-  <script src="assets/booking-live.js?v=20261026-booking-fix"></script>
-  <script src="assets/vesper.js"></script>
-  <script src="assets/currency.js"></script>
+  <script src="assets/checkout.js?v=20261130-legal"></script>
+  <script src="assets/booking-live.js?v=20261130-legal"></script>
+  <script src="assets/vesper.js?v=20261130-legal"></script>
+  <script src="assets/currency.js?v=20261130-legal"></script>
 </body>
 </html>

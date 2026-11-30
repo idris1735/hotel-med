@@ -13,7 +13,7 @@
   return null;
  }
  const BOOKING_URL='https://app.hotelmedallion.com/book/medallion';
- function rememberedName(){try{return localStorage.getItem('medallion.remembered-name')||'';}catch{return '';}}
+ function rememberedName(){if(!window.MedallionCookies?.allows('display'))return '';try{return localStorage.getItem('medallion.remembered-name')||'';}catch{return '';}}
  function forget(){try{localStorage.removeItem('medallion.remembered-name');}catch{}document.dispatchEvent(new CustomEvent('medallion-profile-changed'));}
  // Send the guest straight to the live booking engine with their room and dates
  // pre-filled. Carries the affiliate referral so partner links keep attribution.

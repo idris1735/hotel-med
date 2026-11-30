@@ -142,6 +142,8 @@
       @keyframes vesper-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .vesper-typing span { animation: none; opacity: 0.8; } }
 
+      .vesper-privacy { margin: 0; padding: .45rem .8rem; font-size: .75rem; color: #f5f0e8; flex: none; }
+      .vesper-privacy a { color: #f4d682; text-decoration: underline; }
       .vesper-input-row {
         display: flex; gap: 0.5rem; padding: 0.8rem; border-top: 1px solid rgba(245,240,232,0.1); flex: none;
       }
@@ -207,7 +209,8 @@
         <button type="button" class="vesper-close" aria-label="Close chat">&times;</button>
       </div>
       <div class="vesper-messages" id="vesperMessages"></div>
-      <form class="vesper-input-row" id="vesperForm">
+      <p class="vesper-privacy" id="vesperPrivacy">Messages go to Google Gemini. Keep card and ID details out of chat. <a href="/privacy#vesper-our-ai-concierge" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+      <form class="vesper-input-row" id="vesperForm" aria-describedby="vesperPrivacy">
         <input type="text" id="vesperInput" placeholder="Ask about rooms, rates, or book a stay..." autocomplete="off" maxlength="2000">
         <button type="submit" class="vesper-send" aria-label="Send">&#10148;</button>
       </form>

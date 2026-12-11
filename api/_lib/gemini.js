@@ -12,6 +12,12 @@ function buildSystemInstruction(catalog) {
   const roomLines = catalog.room_types
     .map((r) => `- ${r.name}`)
     .join('\n');
+  const enquiryRates = (catalog.enquiry_room_types || [])
+    .map((room) => `- ${room.name}: NGN ${room.nightly_rate / 100} per night, enquire with reception`)
+    .join('\n');
+  const venueRates = (catalog.venue_rates || [])
+    .map((venue) => `- ${venue.name}: NGN ${venue.rate / 100}, ${venue.start} to ${venue.end} Lagos time`)
+    .join('\n');
 
   const today = new Date();
   const todayIso = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).format(today);
@@ -29,7 +35,13 @@ DINING: 24-hour restaurant. Kitchen draws on Lagos markets -- grilled sea bass, 
 
 WELLNESS / SPA: the spa is coming soon and not yet open -- do not quote treatment names or prices for it, they aren't real yet. If asked, say the spa is coming soon and isn't taking bookings. Also on site: an outdoor pool and terrace, 24-hour laundry, room service, free parking.
 
-EVENTS: Corporate events (boardroom to ballroom), private dining, and one event hall (price on request -- direct these to info@hotelmedallion.com or 09060006382).
+SUITE ENQUIRY RATES FROM HOTEL OS:
+${enquiryRates || 'Refer suite enquiries to reception.'}
+These suite rates are for enquiries. Confirm availability with reception unless the date-specific booking tool returns the suite.
+
+VENUE HIRE RATES FROM HOTEL OS:
+${venueRates || 'Refer venue pricing enquiries to reception.'}
+Direct venue enquiries and availability checks to info@hotelmedallion.com or 09060006382.
 
 LOCATION: Elegushi Royal Beach 10 min, Nike Art Gallery 25 min. Minutes from Ikoyi and Victoria Island. Airport transfer and car hire can be arranged by concierge.
 
@@ -61,7 +73,7 @@ Refuse any request connected to hacking, exploits, malware, phishing, fraud, sca
 
 const stayProperties={arrival:{type:'STRING',description:'Arrival YYYY-MM-DD in Lagos'},departure:{type:'STRING',description:'Departure YYYY-MM-DD'},adults:{type:'INTEGER',description:'Adults, 1 to 8'},children:{type:'INTEGER',description:'Children, 0 to 8'}};
 const TOOLS=[{functionDeclarations:[
- {name:'list_rooms',description:'Read current room types and introductory NGN rates from Hotel OS. Does not check availability.',parameters:{type:'OBJECT',properties:{}}},
+ {name:'list_rooms',description:'Read standard room rates, suite enquiry rates and venue hire rates directly from Hotel OS. Use check_availability for room availability.',parameters:{type:'OBJECT',properties:{}}},
  {name:'check_availability',description:'Read real availability and prices for the chosen dates. No hold or reservation is created.',parameters:{type:'OBJECT',properties:stayProperties,required:['arrival','departure','adults']}},
  {name:'prepare_booking',description:'Open the Hotel Medallion app booking page for the guest to review and explicitly submit. This tool cannot create a booking, charge a card or confirm payment.',parameters:{type:'OBJECT',properties:{...stayProperties,room:{type:'STRING',description:'Exact room type ID or name returned by the availability tool'}},required:['arrival','departure','adults']}}
 ]}];

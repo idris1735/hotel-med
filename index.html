@@ -448,6 +448,15 @@
     .room-amenity:last-child { border-bottom: 1px solid rgba(245,240,232,0.09); }
     .room-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--champagne); margin-bottom: 1.3rem; }
     .room-price small { font-size: 0.62rem; letter-spacing: 0.16em; color: var(--ivory-dim); font-family: var(--font-body); text-transform: uppercase; }
+    .standard-rates { width: min(100% - 3rem, 70rem); margin: 0 auto; padding: 4rem 0; }
+    .standard-rates h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 1.75rem; }
+    .standard-rates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem; }
+    .standard-rates h3 { font-family: var(--font-display); font-size: 1.45rem; }
+    .standard-rates h3 small { color: var(--ivory-dim); font: 0.8rem var(--font-body); }
+    .standard-rates dl { margin: 0.8rem 0 1.2rem; }
+    .standard-rates dl > div { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(201,162,39,0.25); }
+    .standard-rates dd { margin: 0; color: var(--champagne); text-align: right; }
+    .standard-rates dd small { display: block; color: var(--ivory-dim); }
     .room-cta {
       font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--champagne); text-decoration: none; display: inline-flex; align-items: center; gap: 0.8rem;
@@ -1067,9 +1076,9 @@
             <div class="room-amenity">Breakfast included · Free laundry service</div>
             <div class="room-amenity">Air conditioning · Mini bar · Satellite TV</div>
           </div>
-          <p class="room-price">Live rate &amp; availability</p>
+          <p class="room-price" data-enquiry-room-code="CS2">Live rate &amp; availability</p>
           <div class="room-actions">
-            <a href="https://app.hotelmedallion.com/book/medallion?room=2%20Bedroom%20Deluxe%20Suite" class="room-cta" data-book-room="2 Bedroom Deluxe Suite">Check availability <span class="arrow">→</span></a>
+            <a href="/contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
             <a href="/room-suite" class="room-details-link">View suite details</a>
           </div>
         </div>
@@ -1097,7 +1106,7 @@
           </div>
           <p class="room-price">Live rate &amp; availability</p>
           <div class="room-actions">
-            <a href="https://app.hotelmedallion.com/book/medallion?room=1%20Bedroom%20Deluxe%20Suite" class="room-cta" data-book-room="1 Bedroom Deluxe Suite">Check availability <span class="arrow">→</span></a>
+            <a href="/contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
             <a href="/room-mini-suite" class="room-details-link">View suite details</a>
           </div>
         </div>
@@ -1198,6 +1207,32 @@
     </div>
   </section>
 
+  <section class="standard-rates" id="rates" aria-labelledby="standard-rates-title">
+    <h2 id="standard-rates-title">Room &amp; Venue Rates</h2>
+    <div class="standard-rates-grid">
+      <div>
+        <h3>Rooms &amp; suites <small>per night</small></h3>
+        <dl>
+          <div><dt>Comfort Room</dt><dd data-nightly-tariff="DC">Check rates</dd></div>
+          <div><dt>Executive Room</dt><dd data-nightly-tariff="DE">Check rates</dd></div>
+          <div><dt>Double Bed</dt><dd data-nightly-tariff="DDB">Check rates</dd></div>
+          <div><dt>Super Executive</dt><dd data-nightly-tariff="SDE">Check rates</dd></div>
+          <div><dt>Penthouse Suite</dt><dd data-nightly-tariff="PENT">Check rates</dd></div>
+          <div><dt>Comfort Suite (2 bedrooms)</dt><dd data-nightly-tariff="CS2">Check rates</dd></div>
+        </dl>
+        <a href="https://app.hotelmedallion.com/book/medallion" class="room-details-link">Check room availability</a>
+      </div>
+      <div>
+        <h3>Venue hire</h3>
+        <dl>
+          <div><dt>Event Hall</dt><dd data-venue-tariff="event-hall">Enquire for rates</dd></div>
+          <div><dt>Conference Hall</dt><dd data-venue-tariff="conference-hall">Enquire for rates</dd></div>
+        </dl>
+        <a href="/contact" class="room-details-link">Enquire about suites or venues</a>
+      </div>
+    </div>
+  </section>
+
   <!-- MOMENT 1 -->
   <section class="moment" id="moment1">
     <div class="moment-image"><img src="assets/photos/chandelier-gold-1920.jpg" srcset="assets/photos/chandelier-gold-768.jpg 768w, assets/photos/chandelier-gold-1280.jpg 1280w, assets/photos/chandelier-gold-1920.jpg 1920w" sizes="100vw" alt="A chandelier at Hotel Medallion in low light" loading="lazy"></div>
@@ -1250,7 +1285,7 @@
         <div class="experiences-item-content">
           <div class="experiences-item-label">Gatherings</div>
           <div class="experiences-item-title">The Event Hall</div>
-          <div class="experiences-item-desc">Business or celebration. Our event space adapts to the occasion with quiet efficiency.</div>
+          <div class="experiences-item-desc">Business or celebration. Our event space adapts to the occasion with quiet efficiency. <a href="#rates">View venue hire rates</a>.</div>
         </div>
       </div>
       <div class="experiences-item">
@@ -2313,7 +2348,7 @@
   </script>
 
   <script src="assets/checkout.js?v=20261130-legal"></script>
-  <script src="assets/booking-live.js?v=20261130-legal"></script>
+  <script src="assets/booking-live.js?v=20261211-rates"></script>
   <script src="assets/vesper.js?v=20261130-legal"></script>
   <script src="assets/currency.js?v=20261130-legal"></script>
 </body>

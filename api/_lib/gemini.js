@@ -37,11 +37,11 @@ WELLNESS / SPA: the spa is coming soon and not yet open -- do not quote treatmen
 
 SUITE ENQUIRY RATES FROM HOTEL OS:
 ${enquiryRates || 'Refer suite enquiries to reception.'}
-These suite rates are for enquiries. Confirm availability with reception unless the date-specific booking tool returns the suite.
+These suite rates are for enquiries. Unless the date-specific booking tool returns the suite, send guests to the website form: Penthouse Suite https://hotelmedallion.com/contact?enquiry=penthouse-suite#contact or Comfort Suite https://hotelmedallion.com/contact?enquiry=comfort-suite#contact.
 
 VENUE HIRE RATES FROM HOTEL OS:
 ${venueRates || 'Refer venue pricing enquiries to reception.'}
-Direct venue enquiries and availability checks to info@hotelmedallion.com or 09060006382.
+Send venue enquiries and availability checks to the website form: Event Hall https://hotelmedallion.com/contact?enquiry=event-hall#contact or Conference Hall https://hotelmedallion.com/contact?enquiry=conference-hall#contact. For other events use https://hotelmedallion.com/contact?enquiry=event#contact. For urgent enquiries give 09060006382. Do not collect enquiry details or claim to submit the form in chat.
 
 LOCATION: Elegushi Royal Beach 10 min, Nike Art Gallery 25 min. Minutes from Ikoyi and Victoria Island. Airport transfer and car hire can be arranged by concierge.
 

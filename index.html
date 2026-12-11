@@ -455,6 +455,7 @@
     .standard-rates h3 small { color: var(--ivory-dim); font: 0.8rem var(--font-body); }
     .standard-rates dl { margin: 0.8rem 0 1.2rem; }
     .standard-rates dl > div { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(201,162,39,0.25); }
+    .standard-rates dt a { text-decoration: underline; text-underline-offset: 0.2em; }
     .standard-rates dd { margin: 0; color: var(--champagne); text-align: right; }
     .standard-rates dd small { display: block; color: var(--ivory-dim); }
     .room-cta {
@@ -1078,7 +1079,7 @@
           </div>
           <p class="room-price" data-enquiry-room-code="CS2">Live rate &amp; availability</p>
           <div class="room-actions">
-            <a href="/contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
+            <a href="/contact?enquiry=comfort-suite#contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
             <a href="/room-suite" class="room-details-link">View suite details</a>
           </div>
         </div>
@@ -1106,7 +1107,7 @@
           </div>
           <p class="room-price">Live rate &amp; availability</p>
           <div class="room-actions">
-            <a href="/contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
+            <a href="/contact?enquiry=one-bedroom-suite#contact" class="room-cta">Enquire about this suite <span class="arrow">→</span></a>
             <a href="/room-mini-suite" class="room-details-link">View suite details</a>
           </div>
         </div>
@@ -1217,18 +1218,18 @@
           <div><dt>Executive Room</dt><dd data-nightly-tariff="DE">Check rates</dd></div>
           <div><dt>Double Bed</dt><dd data-nightly-tariff="DDB">Check rates</dd></div>
           <div><dt>Super Executive</dt><dd data-nightly-tariff="SDE">Check rates</dd></div>
-          <div><dt>Penthouse Suite</dt><dd data-nightly-tariff="PENT">Check rates</dd></div>
-          <div><dt>Comfort Suite (2 bedrooms)</dt><dd data-nightly-tariff="CS2">Check rates</dd></div>
+          <div><dt><a href="/contact?enquiry=penthouse-suite#contact">Penthouse Suite</a></dt><dd data-nightly-tariff="PENT">Check rates</dd></div>
+          <div><dt><a href="/contact?enquiry=comfort-suite#contact">Comfort Suite (2 bedrooms)</a></dt><dd data-nightly-tariff="CS2">Check rates</dd></div>
         </dl>
         <a href="https://app.hotelmedallion.com/book/medallion" class="room-details-link">Check room availability</a>
       </div>
       <div>
         <h3>Venue hire</h3>
         <dl>
-          <div><dt>Event Hall</dt><dd data-venue-tariff="event-hall">Enquire for rates</dd></div>
-          <div><dt>Conference Hall</dt><dd data-venue-tariff="conference-hall">Enquire for rates</dd></div>
+          <div><dt><a href="/contact?enquiry=event-hall#contact">Event Hall</a></dt><dd data-venue-tariff="event-hall">Enquire for rates</dd></div>
+          <div><dt><a href="/contact?enquiry=conference-hall#contact">Conference Hall</a></dt><dd data-venue-tariff="conference-hall">Enquire for rates</dd></div>
         </dl>
-        <a href="/contact" class="room-details-link">Enquire about suites or venues</a>
+        <a href="/contact?enquiry=event#contact" class="room-details-link">Ask about venue hire</a>
       </div>
     </div>
   </section>
@@ -1328,7 +1329,7 @@
           <div class="event-name">The Hall</div>
           <div class="event-detail">One available · price on request</div>
         </div>
-        <a href="/contact" class="events-cta">Plan Your Event</a>
+        <a href="/contact?enquiry=event#contact" class="events-cta">Plan Your Event</a>
       </div>
     </div>
   </section>

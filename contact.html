@@ -416,36 +416,47 @@
         <p class="contact-note">We read every message the same day it arrives. For same-day arrivals or urgent changes to an existing booking, a phone call will always reach us faster than email.</p>
       </div>
 
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm" method="post" action="/api/contact-enquiry">
         <div class="contact-field">
           <label for="cf-name">Full Name</label>
-          <input type="text" id="cf-name" required>
+          <input type="text" id="cf-name" name="name" autocomplete="name" maxlength="120" required>
         </div>
         <div class="contact-field">
           <label for="cf-email">Email</label>
-          <input type="email" id="cf-email" required>
+          <input type="email" id="cf-email" name="email" autocomplete="email" maxlength="254" required>
         </div>
         <div class="contact-field">
           <label for="cf-phone">Phone</label>
-          <input type="tel" id="cf-phone">
+          <input type="tel" id="cf-phone" name="phone" autocomplete="tel" maxlength="40">
         </div>
         <div class="contact-field">
           <label for="cf-subject">Reason for Enquiry</label>
-          <select id="cf-subject">
-            <option>General Enquiry</option>
-            <option>Reservation</option>
-            <option>Event Enquiry</option>
-            <option>Feedback</option>
+          <select id="cf-subject" name="subject">
+            <option value="general">General enquiry</option>
+            <option value="reservation">Reservation</option>
+            <optgroup label="Suites">
+              <option value="penthouse-suite" data-enquiry-kind="suite">Penthouse Suite</option>
+              <option value="comfort-suite" data-enquiry-kind="suite">Comfort Suite (2 bedrooms)</option>
+              <option value="one-bedroom-suite" data-enquiry-kind="suite">1 Bedroom Deluxe Suite</option>
+            </optgroup>
+            <optgroup label="Events">
+              <option value="event-hall" data-enquiry-kind="hall">Event Hall</option>
+              <option value="conference-hall" data-enquiry-kind="hall">Conference Hall</option>
+              <option value="event" data-enquiry-kind="hall">Other event enquiry</option>
+            </optgroup>
+            <option value="feedback">Feedback</option>
           </select>
         </div>
         <div class="contact-field full">
           <label for="cf-message">Message</label>
-          <textarea id="cf-message" required></textarea>
+          <textarea id="cf-message" name="message" maxlength="3000" required></textarea>
         </div>
+        <div hidden><label for="cf-website">Leave this field empty</label><input id="cf-website" name="website_check" tabindex="-1" autocomplete="off"></div>
         <div class="contact-field full">
-          <p class="legal-inline-notice">This opens a draft in your email app. Review it and press Send there. Read our <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
-          <button type="submit" class="contact-submit">Open email draft</button>
+          <p class="legal-inline-notice">We’ll use your details to reply. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+          <button type="submit" class="contact-submit" disabled>Send message</button>
           <p class="legal-inline-notice" id="contact-form-status" role="status"></p>
+          <noscript><p>To send a message, enable JavaScript or call reception on 0906 000 6382.</p></noscript>
         </div>
       </form>
     </div>
@@ -680,18 +691,6 @@
         });
       }
 
-      /* ---------------- CONTACT FORM ---------------- */
-      const contactForm = document.getElementById('contactForm');
-      contactForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const value = (field) => document.getElementById('cf-' + field).value.trim();
-        const subject = value('subject');
-        const address = subject === 'Reservation' ? 'reservation@hotelmedallion.com' : 'info@hotelmedallion.com';
-        const message = [value('message'), '', value('name'), value('email'), value('phone')].filter((line, index) => line || index === 1).join('\r\n');
-        document.getElementById('contact-form-status').textContent = 'If your email app did not open, email ' + address + ' directly or call reception.';
-        window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
-      });
-
       /* ---------------- GENERIC REVEALS ---------------- */
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
         if (reduced) { el.style.opacity = 1; return; }
@@ -707,6 +706,7 @@
       window.addEventListener('load', () => ScrollTrigger.refresh());
     })();
   </script>
+  <script src="assets/contact-enquiry.js?v=20261211" defer></script>
   <script src="assets/checkout.js?v=20261130-legal"></script>
   <script src="assets/booking-live.js?v=20261130-legal"></script>
   <script src="assets/vesper.js?v=20261130-legal"></script>

@@ -18,7 +18,9 @@
   // raw text -- every tag below is then built only out of that already-safe
   // string, so nothing the model or a guest types can inject real markup.
   function inlineFormat(line) {
-    return line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(?:\[([^\]\n]+)\]\()?https:\/\/hotelmedallion\.com\/contact\?enquiry=(penthouse-suite|comfort-suite|one-bedroom-suite|event-hall|conference-hall|event)#contact\)?/g,
+        (_url, label, topic) => `<a href="/contact?enquiry=${topic}#contact">${label || 'Open enquiry form'}</a>`);
   }
   function formatBotText(raw) {
     const escaped = escapeHtml(raw);
@@ -131,6 +133,7 @@
       .vesper-bubble li { margin-bottom: 0.3em; }
       .vesper-bubble li:last-child { margin-bottom: 0; }
       .vesper-bubble strong { color: #e8c866; font-weight: 600; }
+      .vesper-msg.bot .vesper-bubble a { color: #e8c866; text-decoration: underline; }
       .vesper-msg.user .vesper-bubble strong { color: #090c14; }
       .vesper-typing { display: flex; gap: 0.3em; padding: 0.7em 0.85em; }
       .vesper-typing span {
